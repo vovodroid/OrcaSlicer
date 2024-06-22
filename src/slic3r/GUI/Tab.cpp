@@ -2323,13 +2323,20 @@ void Tab::toggle_option(const std::string& opt_key, bool toggle, int opt_index, 
 
 void Tab::toggle_line(const std::string &opt_key, bool toggle, int opt_index, const wxString& reason)
 {
-    m_option_state_registry.set_visible(opt_key, toggle, reason);
-    // Apply to every page that owns the option, not just m_active_page. ConfigManipulation runs while
-    // each tab updates at preset load, so the Speed Dial sees the same visibility regardless of page.
-    for (const PageShp& page : m_pages) {
-        if (!page) continue;
-        if (Line *line = page->get_line(opt_key, opt_index))
-            line->toggle_visible = toggle;
+    if (wxGetApp().app_config->get("hide_options") == "true") {
+        m_option_state_registry.set_visible(opt_key, toggle, reason);
+        // Apply to every page that owns the option, not just m_active_page. ConfigManipulation runs while
+        // each tab updates at preset load, so the Speed Dial sees the same visibility regardless of page.
+        for (const PageShp& page : m_pages) {
+            if (!page) continue;
+            if (Line* line = page->get_line(opt_key, opt_index))
+                line->toggle_visible = toggle;
+        }
+    } else {
+        m_option_state_registry.set_enabled(opt_key, toggle, reason);
+        Field* f = get_field(opt_key, opt_index);
+        if (f)
+            f->toggle(toggle);
     }
     update_option_tooltip(get_field(opt_key, opt_index), m_option_state_registry.description(opt_key));
 };
