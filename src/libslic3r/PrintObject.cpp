@@ -1547,6 +1547,7 @@ bool PrintObject::invalidate_state_by_config_options(
             || opt_key == "detect_overhang_wall"
             || opt_key == "initial_layer_line_width"
             || opt_key == "inner_wall_line_width"
+            || opt_key == "inner_wall_line_width_var"
             // Overhanging walls are as wide as the bridge lines.
             || opt_key == "bridge_line_width"
             || opt_key == "infill_wall_overlap"
