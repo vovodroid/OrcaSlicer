@@ -3472,7 +3472,12 @@ void TabPrint::build()
         optgroup->append_single_option_line("line_width","quality_settings_line_width");
         optgroup->append_single_option_line("initial_layer_line_width","quality_settings_line_width#first-layer");
         optgroup->append_single_option_line("outer_wall_line_width","quality_settings_line_width#outer-wall");
-        optgroup->append_single_option_line("inner_wall_line_width","quality_settings_line_width#inner-wall");
+
+        Line line = { L("Inner wall"), L("") };
+        line.append_option(optgroup->get_option("inner_wall_line_width"));
+        line.append_option(optgroup->get_option("inner_wall_line_width_var"));
+        optgroup->append_line(line);
+
         optgroup->append_single_option_line("top_surface_line_width","quality_settings_line_width#top-surface");
         optgroup->append_single_option_line("sparse_infill_line_width","quality_settings_line_width#sparse-infill");
         optgroup->append_single_option_line("internal_solid_infill_line_width","quality_settings_line_width#internal-solid-infill");
@@ -3738,7 +3743,7 @@ void TabPrint::build()
 
         optgroup->append_single_option_line("slowdown_for_curled_perimeters", "speed_settings_overhang_speed#slow-down-for-curled-perimeters", 0);
         optgroup->append_single_option_line("allow_overhang_speedup", "speed_settings_overhang_speed#allow-overhang-speeds-above-wall-speed", 0);
-        Line line = { L("Overhang speed"),
+        line = { L("Overhang speed"),
             // xgettext:no-c-format, no-boost-format
             L("Overhang is the unsupported fraction of the wall line width. "
             "Speeds are interpolated between targets at 10%, 25%, 50%, 75% and 87%. "
