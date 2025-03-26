@@ -108,7 +108,7 @@ bool prepare_temp_belt_sectioned(Plater& plater, const Calib_Params& params, dou
             obj->scale(nozzle_scale, nozzle_scale, nozzle_scale);
         obj->name = std::string("temp_") + std::to_string(temp);
         obj->config.set_key_value("layer_height", new ConfigOptionFloat(nozzle_diameter / 2));
-        obj->config.set_key_value("alternate_extra_wall", new ConfigOptionBool(false));
+        obj->config.set_key_value("alternate_extra_wall", new ConfigOptionInt(0));
         obj->config.set_key_value("seam_slope_type", new ConfigOptionEnum<SeamScarfType>(SeamScarfType::None));
         obj->config.set_key_value("overhang_reverse", new ConfigOptionBool(false));
         obj->config.set_key_value("precise_z_height", new ConfigOptionBool(false));
@@ -330,7 +330,7 @@ Ops::Outcome<Ops::Done> CalibTempTower::prepare(Plater& plater, const Calib_Para
     plater.model().objects[0]->config.set_key_value("brim_type", new ConfigOptionEnum<BrimType>(btOuterOnly));
     plater.model().objects[0]->config.set_key_value("brim_width", new ConfigOptionFloat(5.0));
     plater.model().objects[0]->config.set_key_value("brim_object_gap", new ConfigOptionFloat(0.0));
-    plater.model().objects[0]->config.set_key_value("alternate_extra_wall", new ConfigOptionBool(false));
+    plater.model().objects[0]->config.set_key_value("alternate_extra_wall", new ConfigOptionInt(0));
     plater.model().objects[0]->config.set_key_value("seam_slope_type", new ConfigOptionEnum<SeamScarfType>(SeamScarfType::None));
     plater.model().objects[0]->config.set_key_value("overhang_reverse", new ConfigOptionBool(false));
     plater.model().objects[0]->config.set_key_value("precise_z_height", new ConfigOptionBool(false));

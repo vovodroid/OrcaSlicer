@@ -270,7 +270,7 @@ bool prepare_pa_tower(Plater& plater, const Calib_Params& params, Ops::Prompts p
 
     auto& obj_cfg = plater.model().objects[0]->config;
 
-    obj_cfg.set_key_value("alternate_extra_wall", new ConfigOptionBool(false));
+    obj_cfg.set_key_value("alternate_extra_wall", new ConfigOptionInt(0));
     auto full_config = wxGetApp().preset_bundle->full_config();
     update_speed_parameter("outer_wall_speed");
     update_speed_parameter("inner_wall_speed");

@@ -86,7 +86,7 @@ Ops::Outcome<Ops::Done> CalibRetraction::prepare(Plater& plater, const Calib_Par
     obj->config.set_key_value("sparse_infill_density", new ConfigOptionPercent(0));
     print_config->set_key_value("initial_layer_print_height", new ConfigOptionFloat(layer_height));
     obj->config.set_key_value("layer_height", new ConfigOptionFloat(layer_height));
-    obj->config.set_key_value("alternate_extra_wall", new ConfigOptionBool(false));
+    obj->config.set_key_value("alternate_extra_wall", new ConfigOptionInt(0));
     obj->config.set_key_value("seam_position", new ConfigOptionEnum<SeamPosition>(spAligned));
     obj->config.set_key_value("wall_sequence", new ConfigOptionEnum<WallSequence>(WallSequence::InnerOuter));
     obj->config.set_key_value("overhang_reverse", new ConfigOptionBool(false));
