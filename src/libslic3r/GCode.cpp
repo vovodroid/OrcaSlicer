@@ -9072,7 +9072,16 @@ std::string GCode::extrude_loop(const ExtrusionLoop&                       loop_
         assert(m_layer != nullptr);
         const auto wall = std::find(region_perimeters.begin(), region_perimeters.end(), &loop_ref);
         const auto *next_loop = region_perimeters.end() - wall > 1 ? dynamic_cast<const ExtrusionLoop *>(*(wall + 1)) : nullptr;
-        m_seam_placer.place_seam(m_layer, loop, last_pos, seam_overhang, m_placed_outer_walls, next_loop);
+
+        bool reverse          = false;
+        if (region_perimeters.size() > 1) {
+            const ExtrusionLoop* p0 = dynamic_cast<const ExtrusionLoop*>(region_perimeters[0]);
+            const ExtrusionLoop* p1 = dynamic_cast<const ExtrusionLoop*>(region_perimeters[1]);
+            if (p0 && p1)
+                reverse = p0->is_clockwise() != p1->is_clockwise();
+        }
+
+        m_seam_placer.place_seam(m_layer, loop, last_pos, seam_overhang, m_placed_outer_walls, next_loop, reverse);
     } else
         loop.split_at(last_pos, false);
 

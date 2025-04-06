@@ -164,7 +164,7 @@ std::vector<Vec2d> placed_seams(const SeamPlacer &placer, const PrintObject &obj
         REQUIRE(loop != nullptr);
         ExtrusionLoop copy = *loop;
         float overhang = 0.0f;
-        placer.place_seam(layer, copy, Point(0, 0), overhang, placed_outer_walls);
+        placer.place_seam(layer, copy, Point(0, 0), overhang, placed_outer_walls, false);
         starts.push_back(unscale(copy.first_point()));
     }
     return starts;
@@ -1586,7 +1586,7 @@ TEST_CASE("Staggered inner seam stays next to a seam on a hairpin corner", "[Sea
     ExtrusionLoop placed = inner;
     float overhang = 0.0f;
     SeamPlacer::PlacedOuterWalls placed_outer_walls;
-    placer.place_seam(object.layers().front(), placed, Point(0, 0), overhang, placed_outer_walls);
+    placer.place_seam(object.layers().front(), placed, Point(0, 0), overhang, placed_outer_walls, false);
     // Staggering moves the inner seam about a line width along the wall, never around the loop at random.
     CHECK_THAT((unscale(placed.first_point()) - unscale(tip)).norm(), Catch::Matchers::WithinAbs(0.0, 1.0));
 }
