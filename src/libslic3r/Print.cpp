@@ -6272,6 +6272,13 @@ float Print::object_skirt_offset(const Polygon* hull, const PrintObjectConfig* o
             skirt_border += objconfig->raft_first_layer_expansion;
     }
 
+    // first_layer_at_once
+    if (config().first_layer_at_once && config().draft_shield == dsDisabled && config().skirt_height == 1 &&
+        skirt_border <= config().extruder_clearance_radius / 2) {
+        return 0;
+    }
+    // first_layer_at_once
+
     if (is_all_objects_are_short())
         // just avoid skirts overlapping with each other, no object collision is possible because all objects are short
         object_skirt_offset = skirt_border * 2;
