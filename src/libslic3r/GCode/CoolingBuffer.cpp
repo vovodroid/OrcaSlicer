@@ -467,7 +467,32 @@ void CoolingBuffer::slow_down_layer(CoolingLayer &layer)
 
 std::string CoolingBuffer::write_layer(CoolingLayer &layer)
 {
-    return this->apply_layer_cooldown(layer.gcode, layer.layer_id, layer.time, layer.per_extruder_adjustments);
+    std::string out = this->apply_layer_cooldown(layer.gcode, layer.layer_id, layer.time, layer.per_extruder_adjustments);
+
+    int slow_temp = m_config.nozzle_temperature_slow.get_at(m_current_nozzle);
+    if (layer.layer_id > 0 && slow_temp) {
+        double sum  = 0.0;
+        size_t lpos = 0;
+        while ((lpos = out.find(" E", lpos)) != std::string::npos) {
+            sum += strtod(out.substr(lpos + 2).c_str(), nullptr);
+            lpos += 12; // G1 X0.0 Y0.0
+        }
+        float filament_diameter = m_config.filament_diameter.get_at(m_current_nozzle);
+
+        double flow = sum * (filament_diameter * filament_diameter * 3.14159 / 4) / layer.time;
+
+        int nozzle_temp = m_config.nozzle_temperature.get_at(m_current_nozzle);
+        int slow_flow   = m_config.nozzle_temperature_flow.get_at(m_current_nozzle);
+        int max_flow    = m_config.filament_max_volumetric_speed.get_at(m_current_nozzle);
+
+        float t               = std::clamp((flow - slow_flow) / (max_flow - slow_flow), 0.0, 1.0);
+        t                     = std::round(t / 0.2) * 0.2;
+        const int temperature = slow_temp + t * (nozzle_temp - slow_temp);
+
+        out.insert(0, "M104 S" + std::to_string(temperature) + "\r\n");
+    }
+
+    return out;
 }
 
 // The kind of a line that sets a limit the time estimate follows, such as "M204 P T" or "SET_VELOCITY_LIMIT ACCEL",
