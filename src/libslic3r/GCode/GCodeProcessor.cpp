@@ -6284,10 +6284,14 @@ void GCodeProcessor::process_G2_G3(const GCodeReader::GCodeLine& line, bool cloc
             for (unsigned char a = X; a <= E; ++a) {
                 ret[a] -= prev_position[a];
             }
+        } else {
+            for (unsigned char a = X; a <= E; ++a) {
+                if (a == E && m_e_local_positioning_type == EPositioningType::Relative)
+                    ret[a] -= prev_position[a];
+                else
+                    ret[a] -= m_origin[a];
+            }
         }
-        else if (m_e_local_positioning_type == EPositioningType::Relative)
-            ret[E] -= prev_position[E];
-
         // if (m_use_volumetric_e)
         //     ret[E] *= area_filament_cross_section;
 
